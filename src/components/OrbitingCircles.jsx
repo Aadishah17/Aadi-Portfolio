@@ -1,57 +1,30 @@
-import { twMerge } from "tailwind-merge";
-import React from "react";
+import { Children } from "react";
 
-export function OrbitingCircles({
-  className,
-  children,
-  reverse,
-  duration = 20,
-  radius = 160,
-  path = true,
-  iconSize = 30,
-  speed = 1,
-  ...props
-}) {
-  const calculatedDuration = duration / speed;
+const orbitDiameter = 400;
+
+export function OrbitingCircles({ children, radius, iconSize, duration, reverse = false }) {
+  const items = Children.toArray(children);
+
   return (
     <>
-      {path && (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          version="1.1"
-          className="absolute inset-0 pointer-events-none size-full"
+      <svg viewBox="0 0 400 400" className="absolute inset-0 size-full" fill="none">
+        <circle cx={orbitDiameter / 2} cy={orbitDiameter / 2} r={radius} className="stroke-white/25" />
+      </svg>
+      {items.map((child, index) => (
+        <div
+          key={child.key}
+          className="tech-orbit-badge"
+          style={{
+            "--orbit-radius": `calc(var(--orbit-diameter) * ${radius / orbitDiameter})`,
+            "--orbit-badge-size": `calc(var(--orbit-diameter) * ${iconSize / orbitDiameter})`,
+            "--orbit-angle": `${(index * 360) / items.length}deg`,
+            "--orbit-duration": `${duration}s`,
+            animationDirection: reverse ? "reverse" : "normal",
+          }}
         >
-          <circle
-            className="stroke-1 stroke-white/10"
-            cx="50%"
-            cy="50%"
-            r={radius}
-            fill="none"
-          />
-        </svg>
-      )}
-      {React.Children.map(children, (child, index) => {
-        const angle = (360 / React.Children.count(children)) * index;
-        return (
-          <div
-            style={{
-              "--duration": calculatedDuration,
-              "--radius": radius,
-              "--angle": angle,
-              "--icon-size": `${iconSize}px`,
-            }}
-            className={twMerge(
-              `absolute flex size-[var(--icon-size)] transform-gpu animate-orbit items-center justify-center rounded-full ${
-                reverse ? "[animation-direction:reverse]" : ""
-              }`,
-              className
-            )}
-            {...props}
-          >
-            {child}
-          </div>
-        );
-      })}
+          {child}
+        </div>
+      ))}
     </>
   );
 }

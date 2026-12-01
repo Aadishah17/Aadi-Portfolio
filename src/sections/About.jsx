@@ -2,7 +2,6 @@ import { useRef } from "react";
 import Card from "../components/Card";
 import { Globe } from "../components/globe";
 import CopyEmailButton from "../components/CopyEmailButton";
-import { Frameworks } from "../components/Frameworks";
 import { TechStack } from "../components/TechStack";
 
 const About = () => {
@@ -10,7 +9,7 @@ const About = () => {
   return (
     <section className="c-space section-spacing" id="about">
       <h2 className="text-heading">About Me</h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:auto-rows-[18rem] mt-12">
+      <div className="mt-12 grid grid-cols-1 gap-4 md:auto-rows-[minmax(18rem,auto)] md:grid-cols-6">
         {/* Grid 1 */}
         <div className="flex items-end grid-default-color grid-1">
           <img
@@ -109,18 +108,7 @@ const About = () => {
             </div>
           </div>
         </div>
-        {/* Grid 5 - Tech Stack */}
-        <div className="grid-default-color grid-5 tech-stack-card flex flex-col">
-          <p className="headtext mt-0 mb-3">Tech Stack</p>
-          <div className="relative min-h-0 min-w-0 flex-1">
-            <div className="relative z-10 w-[50%] sm:w-[62%]">
-              <TechStack />
-            </div>
-            <div aria-hidden="true" className="pointer-events-none absolute top-1/2 right-[-13rem] flex size-96 -translate-y-1/2 items-center justify-center sm:scale-75 md:right-[-13.5rem]">
-              <Frameworks />
-            </div>
-          </div>
-        </div>
+        <TechStack />
       </div>
     </section>
   );
