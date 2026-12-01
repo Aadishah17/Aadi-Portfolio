@@ -1,88 +1,72 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useRef, useState } from "react";
+
+const links = [
+  ["About", "#about"],
+  ["Projects", "#projects"],
+  ["Experience", "#experience"],
+  ["Achievements", "#achievements"],
+  ["Contact", "#contact"],
+];
+
 function Navigation({ onNavigate }) {
   return (
-    <ul className="nav-ul">
-      <li className="nav-li">
-        <a className="nav-link" href="#home" onClick={onNavigate}>
-          Home
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#about" onClick={onNavigate}>
-          About
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#projects" onClick={onNavigate}>
-          Projects
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#experience" onClick={onNavigate}>
-          Experience
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#achievements" onClick={onNavigate}>
-          Achievements
-        </a>
-      </li>
-      <li className="nav-li">
-        <a className="nav-link" href="#contact" onClick={onNavigate}>
-          Contact
-        </a>
-      </li>
+    <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-5 lg:gap-7">
+      {links.map(([label, href]) => (
+        <li key={href}>
+          <a
+            className="block rounded-md px-3 py-2 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-white md:px-0 md:hover:bg-transparent"
+            href={href}
+            onClick={onNavigate}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="fixed inset-x-0 z-20 w-full backdrop-blur-lg bg-primary/40">
-      <div className="mx-auto c-space max-w-7xl">
-        <div className="flex items-center justify-between py-2 sm:py-0">
-          <a
-            href="#home"
-            className="text-xl font-bold transition-colors text-neutral-400 hover:text-white"
-          >
-            Aadi Shah
-          </a>
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
-          >
-            <img
-              src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
-              className="w-6 h-6"
-              alt=""
-            />
-          </button>
-          <nav aria-label="Main navigation" className="hidden sm:flex">
-            <Navigation />
-          </nav>
-        </div>
-      </div>
-      {isOpen && (
-        <motion.div
-          id="mobile-navigation"
-          className="block overflow-hidden text-center sm:hidden"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          style={{ maxHeight: "100vh" }}
-          transition={{ duration: 1 }}
-        >
-          <nav aria-label="Mobile navigation" className="pb-5">
-            <Navigation onNavigate={() => setIsOpen(false)} />
-          </nav>
-        </motion.div>
-      )}
-    </div>
-  );
-};
 
-export default Navbar;
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef(null);
+
+  return (
+    <header
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-primary/90 backdrop-blur-lg"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          setIsOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+    >
+      <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 c-space">
+        <a href="#home" onClick={() => setIsOpen(false)} className="text-lg font-bold text-white">
+          Aadi Shah
+        </a>
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          className="cursor-pointer rounded-md border border-white/10 p-2 hover:bg-white/10 md:hidden"
+        >
+          <img src={`${import.meta.env.BASE_URL}assets/${isOpen ? "close" : "menu"}.svg`} className="size-5" alt="" />
+        </button>
+        <nav aria-label="Main navigation" className="hidden md:block">
+          <Navigation />
+        </nav>
+      </div>
+      <nav
+        id="mobile-navigation"
+        aria-label="Main navigation"
+        hidden={!isOpen}
+        className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto px-4 pb-3 md:hidden"
+      >
+        <Navigation onNavigate={() => setIsOpen(false)} />
+      </nav>
+    </header>
+  );
+}

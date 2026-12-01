@@ -16,7 +16,8 @@ const About = () => {
           <img
             src="assets/coding-pov.png"
             className="absolute scale-[1.75] -right-[5rem] -top-[1rem] md:scale-[3] md:left-50 md:inset-y-10 lg:scale-[2.5]"
-            alt="coding"
+            alt=""
+            loading="lazy"
           />
           <div className="z-10">
             <p className="headtext">Hi, I'm Aadi Shah</p>
@@ -93,17 +94,17 @@ const About = () => {
         <div className="grid-special-color grid-4">
           <div className="flex flex-col items-center justify-center gap-4 size-full">
             <p className="text-center headtext">Have a project in mind?</p>
-            <div className="flex flex-col sm:flex-row gap-3 items-center">
+            <div className="flex flex-col items-center gap-3">
               <CopyEmailButton />
               <a
                 href={`${import.meta.env.BASE_URL}Aadi_Shah_Resume.pdf`}
                 download="Aadi_Shah_Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-full border border-white/10 bg-midnight hover:bg-midnight/80 hover-animation cursor-pointer text-white w-[12rem] text-center"
               >
-                <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                Download Resume
+                Download résumé
               </a>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 
-const ParallaxBackground = () => {
+const ParallaxBackground = ({ reduceMotion }) => {
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { damping: 50 });
   const mountain3Y = useTransform(x, [0, 0.5], ["0%", "70%"]);
@@ -9,11 +9,11 @@ const ParallaxBackground = () => {
   const mountain1Y = useTransform(x, [0, 0.5], ["0%", "0%"]);
 
   return (
-    <section className="absolute inset-0 bg-black/40">
-      <div className="relative h-screen overflow-y-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-black/40">
+      <div className="relative isolate h-full overflow-hidden">
         {/* Background Sky */}
         <div
-          className="absolute inset-0 w-full h-screen -z-50"
+          className="absolute inset-0 -z-50"
           style={{
             backgroundImage: "url(assets/sky.jpg)",
             backgroundPosition: "bottom",
@@ -27,7 +27,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(assets/mountain-3.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain3Y,
+            y: reduceMotion ? 0 : mountain3Y,
           }}
         />
         {/* Planets */}
@@ -37,7 +37,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(assets/planets.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            x: planetsX,
+            x: reduceMotion ? 0 : planetsX,
           }}
         />
         {/* Mountain Layer 2 */}
@@ -47,7 +47,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(assets/mountain-2.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain2Y,
+            y: reduceMotion ? 0 : mountain2Y,
           }}
         />
         {/* Mountaine Layer 1 */}
@@ -61,7 +61,7 @@ const ParallaxBackground = () => {
           }}
         />
       </div>
-    </section>
+    </div>
   );
 };
 

@@ -1,7 +1,7 @@
 import { mySocials } from "../constants";
 const Footer = () => {
   return (
-    <section className="flex flex-wrap items-center justify-between gap-5 pb-3 text-sm text-neutral-400 c-space">
+    <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 pb-6 text-sm text-neutral-400 c-space">
       <div className="mb-4 bg-gradient-to-r from-transparent via-neutral-700 to-transparent h-[1px] w-full" />
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {mySocials.map((social) => (
@@ -17,7 +17,7 @@ const Footer = () => {
         ))}
       </div>
       <p>© {new Date().getFullYear()} Aadi Shah</p>
-    </section>
+    </footer>
   );
 };
 

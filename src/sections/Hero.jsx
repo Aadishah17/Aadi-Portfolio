@@ -1,31 +1,27 @@
 import { lazy, Suspense } from "react";
+import { useReducedMotion } from "motion/react";
 import HeroText from "../components/HeroText";
 import ParallaxBackground from "../components/parallaxBackground";
 
 const HeroScene = lazy(() => import("../components/HeroScene"));
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section id="home" className="flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space">
-      <HeroText />
-      <ParallaxBackground />
-      <figure
-        className="absolute inset-0"
-        style={{ width: "100vw", height: "100vh" }}
-      >
-        <Suspense
-          fallback={
-            <div
-              className="flex h-full w-full items-center justify-center text-sm text-neutral-400"
-              role="status"
-            >
-              Loading 3D scene…
-            </div>
-          }
-        >
-          <HeroScene />
-        </Suspense>
-      </figure>
+    <section id="home" tabIndex={-1} className="relative isolate min-h-svh overflow-hidden pb-12">
+      <ParallaxBackground reduceMotion={reduceMotion} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-primary/80 via-primary/35 to-transparent md:bg-linear-to-r md:from-primary/90 md:to-transparent" />
+      {!reduceMotion && (
+        <figure aria-hidden="true" className="absolute inset-0 mx-auto max-w-[105rem]">
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
+        </figure>
+      )}
+      <div className="mx-auto flex max-w-7xl justify-center c-space md:justify-start">
+        <HeroText reduceMotion={reduceMotion} />
+      </div>
     </section>
   );
 };

@@ -30,8 +30,7 @@ export default function Marquee({
                 : "animate-marquee flex-row",
               pauseOnHover && "group-hover:[animation-play-state:paused]",
               pauseOnHover && "group-focus-within:[animation-play-state:paused]",
-              reverse && "[animation-direction:reverse]",
-              "marquee-track"
+              reverse && "[animation-direction:reverse]"
             )}
             aria-hidden={i > 0 ? "true" : undefined}
           >

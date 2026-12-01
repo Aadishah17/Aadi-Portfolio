@@ -1,3 +1,5 @@
+const projectAssetBase = `${import.meta.env.BASE_URL}assets/projects/`;
+
 export const myProjects = [
   {
     id: "cudadl",
@@ -11,13 +13,35 @@ export const myProjects = [
     ],
     github: "https://github.com/Aadishah17/cuda",
     live: "",
-    image: "assets/projects/cudadl.svg",
+    image: `${projectAssetBase}cudadl.svg`,
     layout: "landscape",
     tags: [
       { id: 1, name: "Modern C++17", path: "assets/logos/cplusplus.svg" },
       { id: 2, name: "CUDA 13.x", path: "" },
       { id: 3, name: "cuBLAS", path: "" },
       { id: 4, name: "CMake", path: "" },
+    ],
+  },
+  {
+    id: "kompass",
+    title: "Kompass",
+    description:
+      "A SwiftUI navigation app designed to keep working without a network connection.",
+    subDescription: [
+      "Tracks location with on-device GPS and makes no network calls for its core navigation flow.",
+      "Replaced MapKit's server-based directions with a local Haversine routing engine.",
+      "Calculates routes, estimated arrival times, and turn-by-turn steps on device.",
+    ],
+    github: "https://github.com/Aadishah17/kompass",
+    live: "",
+    featureHref: "#parul-feature",
+    image: `${projectAssetBase}kompass.svg`,
+    layout: "portrait",
+    tags: [
+      { id: 1, name: "Swift", path: "" },
+      { id: 2, name: "SwiftUI", path: "" },
+      { id: 3, name: "MapKit", path: "" },
+      { id: 4, name: "CoreLocation", path: "" },
     ],
   },
   {
@@ -32,7 +56,7 @@ export const myProjects = [
     ],
     github: "https://github.com/Aadishah17/CloudPrint",
     live: "",
-    image: "assets/projects/cloudprint.svg",
+    image: `${projectAssetBase}cloudprint.svg`,
     layout: "landscape",
     tags: [
       { id: 1, name: "C# / .NET 10", path: "assets/logos/dotnetcore.svg" },
@@ -53,7 +77,7 @@ export const myProjects = [
     ],
     github: "https://github.com/Aadishah17/CollabLearn",
     live: "https://collab-learn-xi.vercel.app",
-    image: "assets/projects/collablearn-landing.png",
+    image: `${projectAssetBase}collablearn-landing.webp`,
     layout: "landscape",
     tags: [
       { id: 1, name: "React", path: "assets/logos/react.svg" },
@@ -75,34 +99,13 @@ export const myProjects = [
     ],
     github: "https://github.com/Aadishah17/golden-hour",
     live: "",
-    image: "assets/projects/goldenhour_mockup.png",
+    image: `${projectAssetBase}goldenhour_mockup.png`,
     layout: "portrait",
     tags: [
       { id: 1, name: "Kotlin", path: "" },
       { id: 2, name: "Jetpack Compose", path: "" },
       { id: 3, name: "Hilt", path: "" },
       { id: 4, name: "MVVM", path: "" },
-    ],
-  },
-  {
-    id: "kompass",
-    title: "Kompass",
-    description:
-      "A SwiftUI navigation app designed to keep working without a network connection.",
-    subDescription: [
-      "Tracks location with on-device GPS and makes no network calls for its core navigation flow.",
-      "Replaced MapKit's server-based directions with a local Haversine routing engine.",
-      "Calculates routes, estimated arrival times, and turn-by-turn steps on device.",
-    ],
-    github: "https://github.com/Aadishah17/kompass",
-    live: "",
-    image: "assets/projects/kompass.svg",
-    layout: "portrait",
-    tags: [
-      { id: 1, name: "Swift", path: "" },
-      { id: 2, name: "SwiftUI", path: "" },
-      { id: 3, name: "MapKit", path: "" },
-      { id: 4, name: "CoreLocation", path: "" },
     ],
   },
 ];

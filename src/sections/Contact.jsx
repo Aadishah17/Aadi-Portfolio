@@ -18,7 +18,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative flex items-center c-space section-spacing">
+    <section id="contact" className="relative isolate flex items-center c-space section-spacing pb-16">
       <Particles
         className="absolute inset-0 -z-50"
         quantity={80}

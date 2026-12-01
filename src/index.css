@@ -26,8 +26,8 @@
         rotate(calc((var(--angle) * -1deg) - 360deg));
     }
   }
-  --animate-marquee: marquee 50s linear infinite;
-  --animate-marquee-vertical: marquee-vertical 50s linear infinite;
+  --animate-marquee: marquee var(--duration, 50s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 50s) linear infinite;
 
   @keyframes marquee {
     from {
@@ -47,28 +47,26 @@
     }
   }
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+}
+
 body {
   background: #030412;
   font-family: "Funnel Display", sans-serif;
   color: white;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-aqua);
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track[aria-hidden="true"] {
-    display: none;
-  }
-
-  .marquee-track:not([aria-hidden="true"]) {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  [aria-label^="Portfolio metrics"] {
-    max-width: 100%;
-    overflow-x: auto !important;
-    scrollbar-width: thin;
+  html {
+    scroll-behavior: auto;
   }
 }
 
@@ -81,7 +79,7 @@ body {
 }
 
 .section-spacing {
-  @apply min-h-screen mt-20 md:mt-30;
+  @apply mt-20 md:mt-28;
 }
 
 .text-heading {
@@ -96,18 +94,6 @@ body {
   @apply text-neutral-400 text-sm md:text-base text-pretty;
 }
 
-/* Navigation */
-.nav-ul {
-  @apply flex flex-col items-center gap-4 sm:flex-row md:gap-6 relative z-20;
-}
-
-.nav-li {
-  @apply text-neutral-400 hover:text-white max-sm:w-full max-sm:rounded-md py-2 max-sm:px-5;
-}
-
-.nav-link {
-  @apply text-lg md:text-base hover:text-white transition-colors;
-}
 /* Button Components */
 .btn {
   @apply relative px-1 py-4 text-sm text-center rounded-full font-extralight bg-primary w-[12rem] cursor-pointer overflow-hidden;

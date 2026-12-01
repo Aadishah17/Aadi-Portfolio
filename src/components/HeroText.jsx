@@ -1,77 +1,39 @@
-import { motion } from "motion/react";
 import { FlipWords } from "./FlipWords";
 
 const words = ["CUDA", "Android", "SwiftUI", ".NET"];
-const variants = {
-  hidden: { opacity: 0, x: -32 },
-  visible: { opacity: 1, x: 0 },
-};
 
-const HeroText = () => (
-  <div className="z-10 mt-24 rounded-3xl bg-clip-text text-center md:mt-40 md:text-left">
-    <motion.h1
-      className="text-4xl font-medium md:text-5xl"
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: 0.6 }}
-    >
-      Hi, I'm Aadi Shah
-    </motion.h1>
-    <motion.p
-      className="mt-5 text-2xl font-medium text-neutral-300 md:text-4xl"
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: 0.8 }}
-    >
-      A CSE student building with
-    </motion.p>
-    <motion.div
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: 1 }}
-    >
-      <FlipWords
-        words={words}
-        className="font-black text-6xl text-white md:text-8xl"
-      />
-    </motion.div>
-    <motion.p
-      className="mt-2 text-2xl font-medium text-neutral-300 md:text-4xl"
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: 1.2 }}
-    >
-      from GPU kernels to offline navigation.
-    </motion.p>
-    <motion.div
-      className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start"
-      variants={variants}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay: 1.5 }}
-    >
-      <a
-        href="#projects"
-        className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-midnight hover-animation"
-      >
-        Explore projects
-      </a>
-      <a
-        href={`${import.meta.env.BASE_URL}Aadi_Shah_Resume.pdf`}
-        download="Aadi_Shah_Resume.pdf"
-        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 hover-animation"
-      >
-        <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        Download resume
-      </a>
-    </motion.div>
-  </div>
-);
-
-export default HeroText;
+export default function HeroText({ reduceMotion }) {
+  return (
+    <div className="relative z-10 mt-28 max-w-xl text-center sm:mt-36 md:mt-44 md:text-left">
+      <p className="text-sm font-medium text-aqua sm:text-base">
+        Computer Science & Engineering student at Parul University
+      </p>
+      <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+        Aadi Shah
+      </h1>
+      <p className="mx-auto mt-5 max-w-md text-lg leading-relaxed text-neutral-200 md:mx-0 md:text-xl">
+        I build GPU kernels in CUDA, backend services in .NET, and mobile apps that can work offline.
+      </p>
+      <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
+        <a
+          href="#projects"
+          className="inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-midnight transition-colors hover:bg-neutral-200"
+        >
+          View projects <span className="ml-2" aria-hidden="true">↓</span>
+        </a>
+        <a
+          href={`${import.meta.env.BASE_URL}Aadi_Shah_Resume.pdf`}
+          download="Aadi_Shah_Resume.pdf"
+          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-primary/60 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+        >
+          Download résumé <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      {!reduceMotion && (
+        <div className="mt-7 h-7 overflow-hidden text-sm text-neutral-300" aria-hidden="true">
+          Building with <FlipWords words={words} className="font-semibold text-white" />
+        </div>
+      )}
+    </div>
+  );
+}
