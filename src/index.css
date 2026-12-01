@@ -55,6 +55,23 @@ body {
   overflow-x: hidden;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track[aria-hidden="true"] {
+    display: none;
+  }
+
+  .marquee-track:not([aria-hidden="true"]) {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [aria-label^="Portfolio metrics"] {
+    max-width: 100%;
+    overflow-x: auto !important;
+    scrollbar-width: thin;
+  }
+}
+
 .c-space {
   @apply sm:px-10 px-5 lg:px-15;
 }

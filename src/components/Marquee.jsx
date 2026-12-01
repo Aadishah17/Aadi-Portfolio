@@ -29,8 +29,11 @@ export default function Marquee({
                 ? "animate-marquee-vertical flex-col"
                 : "animate-marquee flex-row",
               pauseOnHover && "group-hover:[animation-play-state:paused]",
-              reverse && "[animation-direction:reverse]"
+              pauseOnHover && "group-focus-within:[animation-play-state:paused]",
+              reverse && "[animation-direction:reverse]",
+              "marquee-track"
             )}
+            aria-hidden={i > 0 ? "true" : undefined}
           >
             {children}
           </div>
