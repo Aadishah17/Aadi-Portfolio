@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OrbitingCircles } from "./OrbitingCircles";
 
 const outerLogos = [
@@ -30,33 +30,68 @@ const innerLogos = [
 export function Frameworks() {
   const illustrationRef = useRef(null);
   const [label, setLabel] = useState(null);
+  const pinned = label?.pinned === true;
 
-  function showLabel(event, name) {
-    if (event.pointerType === "touch") return;
+  useEffect(() => {
+    if (!pinned) return;
 
+    function dismissOnPointerDown(event) {
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        illustrationRef.current?.contains(target) &&
+        target.closest(".tech-orbit-badge")
+      ) return;
+
+      setLabel(null);
+    }
+
+    document.addEventListener("pointerdown", dismissOnPointerDown);
+    return () => document.removeEventListener("pointerdown", dismissOnPointerDown);
+  }, [pinned]);
+
+  function showLabel(event, name, pin = false) {
     const area = illustrationRef.current.getBoundingClientRect();
     const badge = event.currentTarget.getBoundingClientRect();
     const visibleLeft = Math.max(badge.left, area.left);
     const visibleRight = Math.min(badge.right, area.right);
     const above = badge.top - area.top >= 40;
 
-    setLabel({
+    const nextLabel = {
       name,
       above,
+      pinned: pin,
       x: (visibleLeft + visibleRight) / 2 - area.left,
       y: (above ? badge.top - 6 : badge.bottom + 6) - area.top,
+    };
+
+    setLabel((current) => {
+      if (!current?.pinned) return nextLabel;
+      if (!pin) return current;
+      return current.name === name ? null : nextLabel;
     });
   }
 
-  function hideLabel() {
-    setLabel(null);
+  function hoverLogo(event, name) {
+    if (event.pointerType !== "touch") showLabel(event, name);
   }
 
+  function leaveLogo() {
+    setLabel((current) => current?.pinned ? current : null);
+  }
+
+  const logoInteractions = {
+    selectedName: pinned ? label.name : undefined,
+    onLogoEnter: hoverLogo,
+    onLogoLeave: leaveLogo,
+    onLogoTap: (event, name) => showLabel(event, name, true),
+  };
+
   return (
-    <div ref={illustrationRef} className="tech-stack-illustration" aria-hidden="true">
+    <div ref={illustrationRef} className="tech-stack-illustration" data-label-pinned={pinned} aria-hidden="true">
       <div className="tech-orbit">
-        <OrbitingCircles logos={outerLogos} iconSize={58} radius={170} duration={54} onLogoEnter={showLabel} onLogoLeave={hideLabel} />
-        <OrbitingCircles logos={innerLogos} iconSize={50} radius={104} duration={42} reverse onLogoEnter={showLabel} onLogoLeave={hideLabel} />
+        <OrbitingCircles logos={outerLogos} iconSize={58} radius={170} duration={54} {...logoInteractions} />
+        <OrbitingCircles logos={innerLogos} iconSize={50} radius={104} duration={42} reverse {...logoInteractions} />
       </div>
       {label && (
         <div

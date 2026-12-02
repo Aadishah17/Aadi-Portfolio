@@ -6,8 +6,10 @@ export function OrbitingCircles({
   iconSize,
   duration,
   reverse = false,
+  selectedName,
   onLogoEnter,
   onLogoLeave,
+  onLogoTap,
 }) {
   return (
     <>
@@ -18,8 +20,14 @@ export function OrbitingCircles({
         <div
           key={asset}
           className="tech-orbit-badge"
+          data-selected={selectedName === name || undefined}
           onPointerEnter={(event) => onLogoEnter(event, name)}
           onPointerLeave={onLogoLeave}
+          onPointerUp={(event) => {
+            if (event.isPrimary && (event.pointerType === "touch" || event.pointerType === "pen")) {
+              onLogoTap(event, name);
+            }
+          }}
           style={{
             "--orbit-radius": `calc(var(--orbit-diameter) * ${radius / orbitDiameter})`,
             "--orbit-badge-size": `calc(var(--orbit-diameter) * ${iconSize / orbitDiameter})`,

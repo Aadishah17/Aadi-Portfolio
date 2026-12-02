@@ -154,6 +154,8 @@ body {
   border-radius: 50%;
   background: #f2f5fb;
   box-shadow: 0 2px 8px rgb(3 4 18 / 0.42);
+  outline: 2px solid var(--badge-outline, transparent);
+  outline-offset: 2px;
   animation: tech-orbit var(--orbit-duration) linear infinite;
 }
 
@@ -188,14 +190,21 @@ body {
   translate: 0 -100%;
 }
 
+.tech-stack-illustration[data-label-pinned="true"] .tech-orbit-badge {
+  animation-play-state: paused;
+}
+
+.tech-orbit-badge[data-selected="true"] {
+  --badge-outline: var(--color-aqua);
+}
+
 @media (hover: hover) {
   .tech-stack-illustration:hover .tech-orbit-badge {
     animation-play-state: paused;
   }
 
   .tech-orbit-badge:hover {
-    outline: 2px solid var(--color-aqua);
-    outline-offset: 2px;
+    --badge-outline: var(--color-aqua);
   }
 }
 
