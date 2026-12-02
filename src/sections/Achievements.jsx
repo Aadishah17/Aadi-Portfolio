@@ -5,8 +5,8 @@ import Marquee from "../components/Marquee";
 const highlights = [
   {
     value: "253×",
-    title: "Lower allocation latency",
-    detail: "CUDADL stream-ordered memory pool vs. raw cudaMalloc/cudaFree.",
+    title: "GPU memory pool benchmark",
+    detail: "Reported speedup for a 64 MiB buffer versus cudaMalloc/cudaFree.",
   },
   {
     value: "97%",

@@ -7,10 +7,20 @@ export const myProjects = [
     description:
       "A deep-learning framework in modern C++17 and CUDA, built around custom GPU memory management and kernels.",
     subDescription: [
-      "Built a stream-ordered memory pool with cudaMallocAsync and RAII-managed buffers, cutting allocation latency by up to 253× versus raw cudaMalloc/cudaFree.",
+      "Built a stream-ordered memory pool with cudaMallocAsync and RAII-managed buffers to reuse GPU memory between allocations.",
       "Wrote a mixed-precision Tensor Core GEMM kernel that reached up to 97% of cuBLAS throughput and a 4.9× speedup over a naive CUDA implementation.",
       "Added FP32, FP16, and BF16 tensor support with fused Bias+ReLU/GELU kernels, reaching up to 1.6× speedup.",
     ],
+    benchmark: {
+      title: "253× speedup in the 64 MiB allocation benchmark",
+      setup: "NVIDIA GeForce RTX 5070 Laptop GPU · 1,000 iterations with a 64 MiB FP32 buffer",
+      timings: [
+        { label: "cudaMalloc / cudaFree", average: "3,257.33 µs" },
+        { label: "Pooled cudaMallocAsync / cudaFreeAsync", average: "12.87 µs" },
+      ],
+      method: "Both loops request a buffer allocation, zero fill, and free. The baseline uses CUDA events on the default stream, while the pool uses events on a nonblocking stream.",
+      source: "https://github.com/Aadishah17/cuda/blob/081c30742bd2201a2f8f6a9c1525571548524ccb/README.md#L119-L125",
+    },
     github: "https://github.com/Aadishah17/cuda",
     live: "",
     image: `${projectAssetBase}cudadl.svg`,

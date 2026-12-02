@@ -3,7 +3,7 @@ import { useEffect, useId, useRef } from "react";
 export default function ProjectDetails({ project, onDismiss }) {
   const titleId = useId();
   const dialogRef = useRef(null);
-  const { title, description, subDescription, image, layout, github, live } = project;
+  const { title, description, subDescription, image, layout, github, live, benchmark } = project;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -58,6 +58,26 @@ export default function ProjectDetails({ project, onDismiss }) {
             {subDescription.map((point) => <li key={point}>{point}</li>)}
           </ul>
         </div>
+        {benchmark && (
+          <section className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5">
+            <h3 className="text-lg font-semibold">{benchmark.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-neutral-300">{benchmark.setup}</p>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              {benchmark.timings.map(({ label, average }) => (
+                <div key={label} className="rounded-lg bg-midnight px-3 py-2.5">
+                  <dt className="font-mono text-xs text-neutral-300">{label}</dt>
+                  <dd className="mt-1 text-sm text-neutral-300">
+                    <strong className="text-white">{average}</strong> per iteration
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs leading-relaxed text-neutral-400">{benchmark.method}</p>
+            <a href={benchmark.source} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-aqua underline underline-offset-4">
+              See the benchmark results <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+        )}
         <div className="mt-6 flex flex-wrap gap-5 border-t border-white/10 pt-4 text-sm font-semibold">
           {github && <a href={github} target="_blank" rel="noreferrer" className="text-aqua hover:underline">View on GitHub <span aria-hidden="true">↗</span></a>}
           {live && <a href={live} target="_blank" rel="noreferrer" className="text-aqua hover:underline">Open live demo <span aria-hidden="true">↗</span></a>}
