@@ -36,12 +36,35 @@ export const myProjects = [
     id: "kompass",
     title: "Kompass",
     description:
-      "A SwiftUI navigation app designed to keep working without a network connection.",
+      "A SwiftUI navigation prototype that estimates routes on the device when a network connection is unavailable.",
     subDescription: [
-      "Tracks location with on-device GPS and makes no network calls for its core navigation flow.",
-      "Replaced MapKit's server-based directions with a local Haversine routing engine.",
-      "Calculates routes, estimated arrival times, and turn-by-turn steps on device.",
+      "Uses CoreLocation updates to show position and heading during a trip.",
+      "Lets users search bundled places or enter coordinates without a connection.",
+      "Draws the estimated path in MapKit and updates trip progress as the user moves.",
     ],
+    implementation: {
+      title: "From destination to offline guidance",
+      intro: "Once the app has a start and destination, it can calculate guidance on the phone.",
+      steps: [
+        {
+          title: "Find a destination",
+          detail: "Search local places or enter latitude and longitude. Apple Maps search can add results when a connection is available.",
+        },
+        {
+          title: "Estimate distance and ETA",
+          detail: "CoreLocation measures the distance between the endpoints. The app estimates travel time using assumed speeds, about 5 km/h for walking and 50 km/h for driving.",
+        },
+        {
+          title: "Draw the route",
+          detail: "The app generates checkpoints between the endpoints, draws the path in MapKit, and uses live location updates to track progress.",
+        },
+      ],
+      note: "Use the offline path as a rough guide. Actual routes and travel times depend on roads and traffic.",
+      sources: [
+        { label: "Route calculation", href: "https://github.com/Aadishah17/kompass/blob/f5e17f662f3262be98ba0e0de68c43bdb202a399/kompass-main/kompass.swiftpm/App/ContentView.swift#L2286-L2360" },
+        { label: "Local and online search", href: "https://github.com/Aadishah17/kompass/blob/f5e17f662f3262be98ba0e0de68c43bdb202a399/kompass-main/kompass.swiftpm/Services/SearchCompleter.swift#L57-L125" },
+      ],
+    },
     github: "https://github.com/Aadishah17/kompass",
     live: "",
     featureHref: "#parul-feature",
@@ -58,12 +81,35 @@ export const myProjects = [
     id: "cloudprint",
     title: "CloudPrint",
     description:
-      "A distributed print-management platform with a .NET 10 REST API, PostgreSQL persistence, and an Azure Service Bus overlay.",
+      "A print job platform with a .NET 10 API, PostgreSQL, and optional Azure Service Bus messaging.",
     subDescription: [
-      "Kept durable database polling as a recovery path when messages fail to publish or arrive more than once.",
-      "Implemented lease-based job claims, X-Idempotency-Key handling, and exponential-backoff retries for redelivery and worker failover.",
-      "Built a live dashboard for the print pipeline, fleet KPIs, and configurable failure-injection runs.",
+      "Registers printers and accepts print job metadata through a REST API.",
+      "Processes jobs in a background worker and sends them to a network printer simulator.",
+      "The dashboard shows job status and lets you inject delays and failures to observe retries.",
     ],
+    implementation: {
+      title: "How a print job survives a queue failure",
+      intro: "If Azure Service Bus is down when a job is submitted, the worker can still pick it up from PostgreSQL.",
+      steps: [
+        {
+          title: "Save before publishing",
+          detail: "The API saves the queued job in PostgreSQL first. When Azure Service Bus is configured, it publishes the job ID and correlation ID.",
+        },
+        {
+          title: "Claim and recover",
+          detail: "A worker claims the job with a lease that expires. The poller picks up eligible jobs and requeues jobs with expired leases. Temporary failures retry with exponential backoff.",
+        },
+        {
+          title: "Handle repeat delivery",
+          detail: "The worker checks job state before dispatch. It passes the job ID as an idempotency key, and the simulator returns the recorded result for a job it has already completed.",
+        },
+      ],
+      note: "In local Docker runs, the worker uses database polling. The simulator keeps completed job IDs in memory, so its duplicate protection is scoped to the running simulator.",
+      sources: [
+        { label: "Job processing code", href: "https://github.com/Aadishah17/CloudPrint/blob/d8f2c9f5be1cc5c4ac38f282837a3e6c4dd77bf6/src/CloudPrint.Infrastructure/CloudPrintService.cs#L189-L299" },
+        { label: "Worker and simulator design", href: "https://github.com/Aadishah17/CloudPrint/blob/d8f2c9f5be1cc5c4ac38f282837a3e6c4dd77bf6/README.md#L134-L164" },
+      ],
+    },
     github: "https://github.com/Aadishah17/CloudPrint",
     live: "",
     image: `${projectAssetBase}cloudprint.svg`,

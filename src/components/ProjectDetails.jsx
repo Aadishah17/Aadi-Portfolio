@@ -3,7 +3,7 @@ import { useEffect, useId, useRef } from "react";
 export default function ProjectDetails({ project, onDismiss }) {
   const titleId = useId();
   const dialogRef = useRef(null);
-  const { title, description, subDescription, image, layout, github, live, benchmark } = project;
+  const { title, description, subDescription, image, layout, github, live, benchmark, implementation } = project;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -76,6 +76,28 @@ export default function ProjectDetails({ project, onDismiss }) {
             <a href={benchmark.source} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-semibold text-aqua underline underline-offset-4">
               See the benchmark results <span aria-hidden="true">↗</span>
             </a>
+          </section>
+        )}
+        {implementation && (
+          <section className="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5">
+            <h3 className="text-lg font-semibold">{implementation.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-neutral-300">{implementation.intro}</p>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+              {implementation.steps.map(({ title, detail }) => (
+                <li key={title} className="min-w-0 rounded-lg bg-midnight px-3 py-2.5">
+                  <h4 className="text-sm font-semibold text-white">{title}</h4>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-300">{detail}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-xs leading-relaxed text-neutral-400">{implementation.note}</p>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {implementation.sources.map(({ label, href }) => (
+                <a key={href} href={href} target="_blank" rel="noreferrer" className="text-sm font-semibold text-aqua underline underline-offset-4">
+                  {label} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
           </section>
         )}
         <div className="mt-6 flex flex-wrap gap-5 border-t border-white/10 pt-4 text-sm font-semibold">
