@@ -168,8 +168,35 @@ body {
   }
 }
 
-.tech-stack-illustration[data-paused="true"] .tech-orbit-badge {
-  animation-play-state: paused;
+.tech-orbit-label {
+  --label-width: 9rem;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--label-y);
+  inset-inline-start: clamp(
+    0.5rem,
+    calc(var(--label-x) - var(--label-width) / 2),
+    calc(100% - var(--label-width) - 0.5rem)
+  );
+  display: flex;
+  justify-content: center;
+  inline-size: var(--label-width);
+  pointer-events: none;
+}
+
+.tech-orbit-label[data-above="true"] {
+  translate: 0 -100%;
+}
+
+@media (hover: hover) {
+  .tech-stack-illustration:hover .tech-orbit-badge {
+    animation-play-state: paused;
+  }
+
+  .tech-orbit-badge:hover {
+    outline: 2px solid var(--color-aqua);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
