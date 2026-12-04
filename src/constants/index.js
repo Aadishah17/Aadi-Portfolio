@@ -125,12 +125,35 @@ export const myProjects = [
     id: "collablearn",
     title: "CollabLearn",
     description:
-      "A full-stack skill-learning platform with AI-powered course recommendations through the Gemini API.",
+      "A learning platform that turns a skill goal into a study plan, with progress tracking and peer mentorship.",
     subDescription: [
-      "Built a MERN application with Google OAuth 2.0 sign-in and Redux-based state management.",
-      "Reduced API response latency by 30% with targeted MongoDB indexes.",
-      "The production site is deployed on Vercel.",
+      "Built a React client and Express API for study plans, mentorship, and community modules.",
+      "Added Google sign-in and saved plans that learners can resume across sessions.",
+      "Indexed MongoDB plans by user and update time for the recent plans view.",
     ],
+    implementation: {
+      title: "From a skill goal to a saved study plan",
+      intro: "A learner chooses what to study and how much time they have each week. The app turns that into a plan they can work through.",
+      steps: [
+        {
+          title: "Set the learning goal",
+          detail: "The Express API takes the skill, experience level, weekly hours, and target duration, then builds a prompt for a structured roadmap.",
+        },
+        {
+          title: "Generate the roadmap",
+          detail: "The server parses and normalizes the configured AI provider’s reply. If generation fails or the provider is unavailable, a rule-based builder on the server returns a study plan.",
+        },
+        {
+          title: "Save and track progress",
+          detail: "Signed-in learners can save the plan to MongoDB. As they check off steps, the API stores the completed steps and recalculates their progress.",
+        },
+      ],
+      note: "The API tags each roadmap with its source so the app can distinguish generated plans from fallback plans.",
+      sources: [
+        { label: "Roadmap generation and fallback", href: "https://github.com/Aadishah17/CollabLearn/blob/03dfff47e9ca18265f9df4734ab4db2279ac9fe3/server/src/controllers/aiController.js#L1163-L1213" },
+        { label: "Saved plans and progress", href: "https://github.com/Aadishah17/CollabLearn/blob/03dfff47e9ca18265f9df4734ab4db2279ac9fe3/server/src/controllers/aiController.js#L1547-L1711" },
+      ],
+    },
     github: "https://github.com/Aadishah17/CollabLearn",
     live: "https://collab-learn-xi.vercel.app",
     image: `${projectAssetBase}collablearn-landing.webp`,
@@ -147,12 +170,36 @@ export const myProjects = [
     id: "goldenhour",
     title: "GoldenHour",
     description:
-      "An Android prototype for helping bystanders share an accident location, perform quick triage, and contact emergency services.",
+      "An Android prototype that guides a bystander through recording an incident, from the scene location to a simulated hospital handoff.",
     subDescription: [
-      "Added location sharing, victim triage, and one-tap 108/112 calls to the response flow.",
-      "Used MVVM, Hilt, and Coroutines/Flow across the Android app.",
-      "Built a simulated hospital dashboard that displays ambulance telemetry.",
+      "Built the SOS, incident questionnaire, and simulated dashboard screens in Jetpack Compose.",
+      "Used Hilt and Kotlin StateFlow to share incident data between screen ViewModels.",
+      "Added shortcuts to open the phone’s dialer from the SOS screen.",
     ],
+    implementation: {
+      title: "From the scene to a simulated hospital dashboard",
+      intro: "The prototype carries the incident location, victim count, and bystander’s observations together as one session.",
+      steps: [
+        {
+          title: "Locate the scene",
+          detail: "With location permission, the app receives coordinates from Android and ranks hospitals in a bundled directory by straight-line distance.",
+        },
+        {
+          title: "Record observations",
+          detail: "The questionnaire saves answers and optional scene notes to the session. The hospital dashboard reads that same state.",
+        },
+        {
+          title: "Play back the response",
+          detail: "A Kotlin Flow emits sample ambulance positions, speed, and ETA over time so the dashboard can demonstrate the response timeline.",
+        },
+      ],
+      note: "Hospital alerts, ambulance dispatch and tracking, and severity scores are simulated. The call shortcuts open the dialer for the user to place the call.",
+      sources: [
+        { label: "Location and hospital matching", href: "https://github.com/Aadishah17/golden-hour/blob/2a4ac961a5e971f92f121f7486d7198011ca40eb/app/src/main/java/com/goldenhour/repository/EmergencyRepository.kt#L81-L146" },
+        { label: "Incident questionnaire", href: "https://github.com/Aadishah17/golden-hour/blob/2a4ac961a5e971f92f121f7486d7198011ca40eb/app/src/main/java/com/goldenhour/viewmodel/TriageViewModel.kt#L38-L82" },
+        { label: "Simulated ambulance updates", href: "https://github.com/Aadishah17/golden-hour/blob/2a4ac961a5e971f92f121f7486d7198011ca40eb/app/src/main/java/com/goldenhour/repository/EmergencyRepository.kt#L172-L198" },
+      ],
+    },
     github: "https://github.com/Aadishah17/golden-hour",
     live: "",
     image: `${projectAssetBase}goldenhour_mockup.png`,
